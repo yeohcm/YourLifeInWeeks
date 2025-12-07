@@ -1,0 +1,650 @@
+/* ===================================
+   CSS Variables & Theme
+   =================================== */
+:root {
+  /* Color Palette */
+  --color-cream-50: #FCFCF9;
+  --color-slate-900: #134252;
+  --color-slate-500: #626C71;
+  --color-teal-500: #218D8D;
+  --color-teal-600: #1D7480;
+  --color-teal-300: #32B8C6;
+  --color-gray-200: #F5F5F5;
+  --color-red-400: #FF5459;
+
+  /* Spacing */
+  --spacing-unit: 8px;
+  --grid-gap: 1px;
+  --grid-row-gap: 0px; /* No row gap by default */
+
+  /* Grid */
+  --week-size: 12px;
+}
+
+/* ===================================
+   Base Styles & Typography
+   =================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-slate-900);
+  background-color: var(--color-cream-50);
+  padding: 32px 16px;
+}
+
+h1, h2 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+/* ===================================
+   Layout Container
+   =================================== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===================================
+   Header Section
+   =================================== */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.subtitle {
+  color: var(--color-slate-500);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===================================
+   Controls Section
+   =================================== */
+.controls-section {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.date-input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-input-group label {
+  font-weight: 600;
+  color: var(--color-slate-900);
+}
+
+#birthdate-input {
+  padding: 8px 12px;
+  border: 2px solid var(--color-gray-200);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+#birthdate-input:focus {
+  outline: none;
+  border-color: var(--color-teal-500);
+  box-shadow: 0 0 0 3px rgba(33, 141, 141, 0.1);
+}
+
+/* Custom Toggle Switch */
+.toggle-group {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-checkbox {
+  display: none;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background-color: var(--color-gray-200);
+  border-radius: 12px;
+  transition: background-color 0.3s;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-switch {
+  background-color: var(--color-teal-500);
+}
+
+.toggle-checkbox:checked + .toggle-label .toggle-switch::after {
+  transform: translateX(24px);
+}
+
+.toggle-checkbox:focus + .toggle-label .toggle-switch {
+  box-shadow: 0 0 0 3px rgba(33, 141, 141, 0.2);
+}
+
+/* ===================================
+   Statistics Dashboard
+   =================================== */
+.stats-section {
+  margin-bottom: 48px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===================================
+   Visualization Section
+   =================================== */
+.visualization-section {
+  margin-bottom: 48px;
+}
+
+.visualization-section h2 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* Grid Header (Week Markers) */
+.grid-header {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.age-axis-spacer {
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.week-markers {
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  gap: var(--grid-gap);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.week-marker {
+  font-size: 0.65rem;
+  color: var(--color-slate-500);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Position week markers at specific columns */
+.week-marker:nth-child(1) {
+  grid-column: 1;
+}
+
+.week-marker:nth-child(2) {
+  grid-column: 27;
+}
+
+.week-marker:nth-child(3) {
+  grid-column: 52;
+}
+
+/* Grid Wrapper with Age Axis */
+.grid-wrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.age-axis {
+  width: 40px;
+  display: grid;
+  grid-template-rows: repeat(90, 1fr);
+  gap: var(--grid-gap);
+  flex-shrink: 0;
+}
+
+.age-label {
+  font-size: 0.75rem;
+  color: var(--color-slate-500);
+  font-weight: 500;
+  text-align: right;
+  padding-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Position age labels at the start of each decade */
+.age-label:nth-child(1) {
+  grid-row: 1;
+}
+
+.age-label:nth-child(2) {
+  grid-row: 11;
+}
+
+.age-label:nth-child(3) {
+  grid-row: 21;
+}
+
+.age-label:nth-child(4) {
+  grid-row: 31;
+}
+
+.age-label:nth-child(5) {
+  grid-row: 41;
+}
+
+.age-label:nth-child(6) {
+  grid-row: 51;
+}
+
+.age-label:nth-child(7) {
+  grid-row: 61;
+}
+
+.age-label:nth-child(8) {
+  grid-row: 71;
+}
+
+.age-label:nth-child(9) {
+  grid-row: 81;
+}
+
+.age-label:nth-child(10) {
+  grid-row: 90;
+}
+
+/* Life Grid */
+.life-grid-container {
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  column-gap: var(--grid-gap);
+  row-gap: var(--grid-row-gap); /* 0px by default - no vertical gaps between rows */
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.week {
+  aspect-ratio: 1 / 1;
+  min-width: var(--week-size);
+  min-height: var(--week-size);
+  border-radius: 2px;
+  transition: transform 0.2s, filter 0.2s;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.week.lived {
+  background-color: var(--color-teal-500);
+}
+
+.week.current {
+  background-color: var(--color-red-400);
+  box-shadow: 0 0 12px var(--color-red-400);
+  animation: pulse 1.5s ease-in-out infinite;
+  z-index: 6;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px var(--color-red-400);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 24px var(--color-red-400), 0 0 36px rgba(255, 84, 89, 0.4);
+    opacity: 0.9;
+  }
+}
+
+.week.future {
+  background-color: var(--color-gray-200);
+}
+
+.week:hover {
+  transform: scale(1.15);
+  filter: brightness(0.9);
+  z-index: 5;
+}
+
+/* Decade Toggle Styling - v9 SEPARATOR ELEMENTS */
+/* Use actual separator elements that span all 52 columns */
+
+/* Decade separator - spans full width of grid (all 52 columns) */
+/* Note: These elements are only created in the DOM when decade mode is enabled */
+.decade-separator {
+  grid-column: 1 / -1; /* Span all columns */
+  display: flex; /* Always visible when they exist */
+  height: 32px;
+  background: linear-gradient(to bottom, transparent 0%, var(--color-gray-200) 50%, transparent 100%);
+  border-top: 2px solid var(--color-slate-500);
+  border-bottom: 2px solid var(--color-slate-500);
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.decade-separator span {
+  background-color: var(--color-cream-50);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-slate-900);
+  border: 1px solid var(--color-slate-500);
+}
+
+/* Add matching spacing to age axis labels when decade mode is enabled */
+/* Each separator is 32px height + 16px margin = 48px total */
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(2) {
+  margin-top: 48px;
+}
+
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(3),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(4),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(5),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(6),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(7),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(8),
+.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(9) {
+  margin-top: 48px;
+}
+
+/* Tooltip */
+.tooltip {
+  position: fixed;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  transform: translateX(-50%);
+  transition: opacity 0.2s;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--color-slate-900);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.legend-color.lived {
+  background-color: var(--color-teal-500);
+}
+
+.legend-color.current {
+  background-color: var(--color-red-400);
+  box-shadow: 0 0 8px var(--color-red-400);
+}
+
+.legend-color.future {
+  background-color: var(--color-gray-200);
+  border: 1px solid var(--color-slate-500);
+}
+
+/* ===================================
+   Information Section
+   =================================== */
+.info-section {
+  background-color: rgba(33, 141, 141, 0.05);
+  border-left: 4px solid var(--color-teal-500);
+  padding: 32px;
+  border-radius: 8px;
+}
+
+.info-section h2 {
+  margin-bottom: 8px;
+}
+
+.info-section > p {
+  color: var(--color-slate-500);
+  margin-bottom: 24px;
+}
+
+/* Age Breakdown Cards */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.breakdown-card {
+  background: white;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--color-gray-200);
+  text-align: center;
+}
+
+.breakdown-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-teal-500);
+  margin-bottom: 4px;
+}
+
+.breakdown-label {
+  font-size: 0.85rem;
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-text {
+  color: var(--color-slate-500);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gray-200);
+  text-align: center;
+}
+
+.footer p {
+  color: var(--color-slate-500);
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: var(--color-teal-500);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--color-teal-600);
+  text-decoration: underline;
+}
+
+.footer a:focus {
+  outline: 2px solid var(--color-teal-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .controls-section {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-wrapper {
+    overflow-x: auto;
+  }
+
+  .life-grid-container {
+    min-width: 600px;
+  }
+
+  .info-section {
+    padding: 24px 16px;
+  }
+
+  .breakdown-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  .breakdown-value {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===================================
+   Accessibility
+   =================================== */
+
+/* Focus indicators */
+button:focus,
+input:focus,
+.toggle-label:focus-within {
+  outline: 2px solid var(--color-teal-500);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
