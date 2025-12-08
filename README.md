@@ -10,6 +10,8 @@ An interactive, data-driven life visualization dashboard that presents your life
 - **Red** - Your current week (with a distinctive glow effect)
 - **Gray** - Future weeks remaining
 
+DEMO: https://yeohcm.github.io/YourLifeInWeeks/
+
 ## Features
 
 ### Interactive Visualization
