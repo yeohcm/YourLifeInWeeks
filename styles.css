@@ -392,9 +392,10 @@ h2 {
 /* Grid Header (Week Markers) */
 .grid-header {
   display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-bottom: 8px;
+  gap: 4px;
+  justify-content: flex-start;
+  margin: 0 auto 8px;
+  max-width: fit-content;
 }
 
 .age-axis-spacer {
@@ -412,30 +413,35 @@ h2 {
 
 .week-marker {
   font-size: 0.65rem;
-  color: var(--color-slate-500);
+  color: var(--text-secondary);
   font-weight: 500;
-  text-align: center;
+  text-align: left;
+  transition: color 0.3s;
 }
 
 /* Position week markers at specific columns */
 .week-marker:nth-child(1) {
   grid-column: 1;
+  text-align: left;
 }
 
 .week-marker:nth-child(2) {
-  grid-column: 27;
+  grid-column: 26;
+  text-align: center;
 }
 
 .week-marker:nth-child(3) {
   grid-column: 52;
+  text-align: right;
 }
 
 /* Grid Wrapper with Age Axis */
 .grid-wrapper {
   display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-bottom: 24px;
+  gap: 4px;
+  justify-content: flex-start;
+  margin: 0 auto 24px;
+  max-width: fit-content;
 }
 
 .age-axis {
@@ -448,16 +454,17 @@ h2 {
 
 .age-label {
   font-size: 0.75rem;
-  color: var(--color-slate-500);
+  color: var(--text-secondary);
   font-weight: 500;
   text-align: right;
-  padding-right: 8px;
+  padding-right: 2px;
   position: absolute;
   right: 0;
   height: 12px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  transition: color 0.3s;
 }
 
 /* Position age labels at the start of each decade */

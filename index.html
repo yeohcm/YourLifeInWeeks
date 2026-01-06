@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your Life in Weeks - An interactive visualization of your lifespan as a grid of weeks">
+    <meta name="description"
+        content="Your Life in Weeks - An interactive visualization of your lifespan as a grid of weeks">
     <title>Your Life in Weeks</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23218D8D'/><rect x='10' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='58' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='74' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='10' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='58' y='26' width='12' height='12' fill='%23FF5459'/><rect x='74' y='26' width='12' height='12' fill='%23F5F5F5'/><rect x='10' y='42' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='42' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='42' width='12' height='12' fill='%23F5F5F5'/><rect x='58' y='42' width='12' height='12' fill='%23F5F5F5'/><rect x='74' y='42' width='12' height='12' fill='%23F5F5F5'/></svg>" type="image/svg+xml">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23218D8D'/><rect x='10' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='58' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='74' y='10' width='12' height='12' fill='%23FCFCF9'/><rect x='10' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='26' width='12' height='12' fill='%23FCFCF9'/><rect x='58' y='26' width='12' height='12' fill='%23FF5459'/><rect x='74' y='26' width='12' height='12' fill='%23F5F5F5'/><rect x='10' y='42' width='12' height='12' fill='%23FCFCF9'/><rect x='26' y='42' width='12' height='12' fill='%23FCFCF9'/><rect x='42' y='42' width='12' height='12' fill='%23F5F5F5'/><rect x='58' y='42' width='12' height='12' fill='%23F5F5F5'/><rect x='74' y='42' width='12' height='12' fill='%23F5F5F5'/></svg>"
+        type="image/svg+xml">
     <link rel="stylesheet" href="styles.css?v=12">
 </head>
+
 <body>
     <main class="container">
         <!-- Header Section -->
@@ -15,11 +20,15 @@
             <div class="header-controls">
                 <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
                     <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
-                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.5 4.5L14 6M6 14L4.5 15.5M15.5 15.5L14 14M6 6L4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M10 2V4M10 16V18M18 10H16M4 10H2M15.5 4.5L14 6M6 14L4.5 15.5M15.5 15.5L14 14M6 6L4.5 4.5"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                     </svg>
                     <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M17 10.5C16.1 14.6 12.6 17.5 8.5 17.5C4.4 17.5 1 14.1 1 10C1 5.9 3.9 2.4 8 1.5C7.4 2.3 7 3.3 7 4.5C7 7.5 9.5 10 12.5 10C13.7 10 14.7 9.6 15.5 9C15.8 9.5 16 10 17 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path
+                            d="M17 10.5C16.1 14.6 12.6 17.5 8.5 17.5C4.4 17.5 1 14.1 1 10C1 5.9 3.9 2.4 8 1.5C7.4 2.3 7 3.3 7 4.5C7 7.5 9.5 10 12.5 10C13.7 10 14.7 9.6 15.5 9C15.8 9.5 16 10 17 10.5Z"
+                            stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
                     </svg>
                 </button>
             </div>
@@ -77,7 +86,7 @@
             <div class="grid-header">
                 <div class="age-axis-spacer"></div>
                 <div class="week-markers">
-                    <span class="week-marker">0</span>
+                    <span class="week-marker">1</span>
                     <span class="week-marker">26</span>
                     <span class="week-marker">52</span>
                 </div>
@@ -158,10 +167,12 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>Based on the <a href="https://waitbutwhy.com/2014/05/life-weeks.html" target="_blank" rel="noopener noreferrer">Your Life in Weeks</a> post by Tim Urban</p>
+            <p>Based on the <a href="https://waitbutwhy.com/2014/05/life-weeks.html" target="_blank"
+                    rel="noopener noreferrer">Your Life in Weeks</a> post by Tim Urban</p>
         </footer>
     </main>
 
     <script src="script.js?v=10"></script>
 </body>
+
 </html>
