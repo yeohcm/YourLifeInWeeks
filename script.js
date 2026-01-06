@@ -126,6 +126,9 @@ function renderGrid(birthDate) {
 
   const totalWeeks = 90 * 52; // 4,680 weeks
 
+  // Track separator count for age label adjustment
+  let separatorCount = 0;
+
   for (let weekIndex = 0; weekIndex < totalWeeks; weekIndex++) {
     const yearOfLife = Math.floor(weekIndex / 52);
     const weekOfYear = weekIndex % 52;
@@ -133,12 +136,13 @@ function renderGrid(birthDate) {
     // Insert decade separator BEFORE years 10, 20, 30, 40, 50, 60, 70, 80
     // ONLY if decade mode is currently enabled
     if (hasDecadeClass && weekOfYear === 0 && (yearOfLife === 10 || yearOfLife === 20 || yearOfLife === 30 ||
-        yearOfLife === 40 || yearOfLife === 50 || yearOfLife === 60 ||
-        yearOfLife === 70 || yearOfLife === 80)) {
+      yearOfLife === 40 || yearOfLife === 50 || yearOfLife === 60 ||
+      yearOfLife === 70 || yearOfLife === 80)) {
       const separator = document.createElement('div');
       separator.className = 'decade-separator';
       separator.innerHTML = `<span>${yearOfLife} years</span>`;
       gridContainer.appendChild(separator);
+      separatorCount++;
     }
 
     const weekCell = document.createElement('div');
@@ -178,6 +182,31 @@ function renderGrid(birthDate) {
 
     gridContainer.appendChild(weekCell);
   }
+
+  // Update age label positions if decade mode is enabled
+  if (hasDecadeClass) {
+    updateAgeLabelPositions();
+  }
+}
+
+/**
+ * Update age label positions to account for decade separators
+ */
+function updateAgeLabelPositions() {
+  const ageLabels = document.querySelectorAll('.age-label');
+  const separatorHeight = 64; // 40px height + 24px margin (12px top + 12px bottom)
+  const weekHeight = 13; // 12px + 1px gap
+
+  // Age labels are at: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90
+  // Separators appear before: 10, 20, 30, 40, 50, 60, 70, 80
+  const separatorsBefore = [0, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+  ageLabels.forEach((label, index) => {
+    const decade = index * 10;
+    const basePosition = decade * weekHeight;
+    const separatorOffset = separatorsBefore[index] * separatorHeight;
+    label.style.top = `${basePosition + separatorOffset}px`;
+  });
 }
 
 /* ===================================
@@ -237,6 +266,8 @@ function handleDecadeToggle(event) {
     gridContainer.classList.add('show-decades');
   } else {
     gridContainer.classList.remove('show-decades');
+    // Reset age label positions to default
+    resetAgeLabelPositions();
   }
 
   // Re-render the grid to add/remove separator elements
@@ -244,6 +275,20 @@ function handleDecadeToggle(event) {
   if (dateInput.value) {
     renderGrid(dateInput.value);
   }
+}
+
+/**
+ * Reset age label positions to default (without decade separators)
+ */
+function resetAgeLabelPositions() {
+  const ageLabels = document.querySelectorAll('.age-label');
+  const weekHeight = 13; // 12px + 1px gap
+
+  ageLabels.forEach((label, index) => {
+    const decade = index * 10;
+    const basePosition = decade * weekHeight;
+    label.style.top = `${basePosition}px`;
+  });
 }
 
 /**
@@ -319,7 +364,7 @@ function updateAgeBreakdown(ageData) {
 /**
  * Initialize application on DOM ready
  */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   // Create tooltip element
   createTooltip();
 

@@ -15,7 +15,8 @@
   /* Spacing */
   --spacing-unit: 8px;
   --grid-gap: 1px;
-  --grid-row-gap: 0px; /* No row gap by default */
+  --grid-row-gap: 0px;
+  /* No row gap by default */
 
   /* Grid */
   --week-size: 12px;
@@ -39,7 +40,8 @@ body {
   padding: 32px 16px;
 }
 
-h1, h2 {
+h1,
+h2 {
   font-weight: 600;
   line-height: 1.2;
 }
@@ -155,15 +157,15 @@ h2 {
   transition: transform 0.3s;
 }
 
-.toggle-checkbox:checked + .toggle-label .toggle-switch {
+.toggle-checkbox:checked+.toggle-label .toggle-switch {
   background-color: var(--color-teal-500);
 }
 
-.toggle-checkbox:checked + .toggle-label .toggle-switch::after {
+.toggle-checkbox:checked+.toggle-label .toggle-switch::after {
   transform: translateX(24px);
 }
 
-.toggle-checkbox:focus + .toggle-label .toggle-switch {
+.toggle-checkbox:focus+.toggle-label .toggle-switch {
   box-shadow: 0 0 0 3px rgba(33, 141, 141, 0.2);
 }
 
@@ -265,10 +267,10 @@ h2 {
 
 .age-axis {
   width: 40px;
-  display: grid;
-  grid-template-rows: repeat(90, 1fr);
-  gap: var(--grid-gap);
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
+  position: relative;
 }
 
 .age-label {
@@ -277,6 +279,9 @@ h2 {
   font-weight: 500;
   text-align: right;
   padding-right: 8px;
+  position: absolute;
+  right: 0;
+  height: 12px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -284,43 +289,43 @@ h2 {
 
 /* Position age labels at the start of each decade */
 .age-label:nth-child(1) {
-  grid-row: 1;
+  top: 0;
 }
 
 .age-label:nth-child(2) {
-  grid-row: 11;
+  top: calc(10 * (12px + 1px));
 }
 
 .age-label:nth-child(3) {
-  grid-row: 21;
+  top: calc(20 * (12px + 1px));
 }
 
 .age-label:nth-child(4) {
-  grid-row: 31;
+  top: calc(30 * (12px + 1px));
 }
 
 .age-label:nth-child(5) {
-  grid-row: 41;
+  top: calc(40 * (12px + 1px));
 }
 
 .age-label:nth-child(6) {
-  grid-row: 51;
+  top: calc(50 * (12px + 1px));
 }
 
 .age-label:nth-child(7) {
-  grid-row: 61;
+  top: calc(60 * (12px + 1px));
 }
 
 .age-label:nth-child(8) {
-  grid-row: 71;
+  top: calc(70 * (12px + 1px));
 }
 
 .age-label:nth-child(9) {
-  grid-row: 81;
+  top: calc(80 * (12px + 1px));
 }
 
 .age-label:nth-child(10) {
-  grid-row: 90;
+  top: calc(90 * (12px + 1px));
 }
 
 /* Life Grid */
@@ -328,7 +333,8 @@ h2 {
   display: grid;
   grid-template-columns: repeat(52, 1fr);
   column-gap: var(--grid-gap);
-  row-gap: var(--grid-row-gap); /* 0px by default - no vertical gaps between rows */
+  row-gap: var(--grid-row-gap);
+  /* 0px by default - no vertical gaps between rows */
   max-width: 900px;
   margin: 0 auto;
 }
@@ -356,11 +362,14 @@ h2 {
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     box-shadow: 0 0 12px var(--color-red-400);
     opacity: 1;
   }
+
   50% {
     transform: scale(1.2);
     box-shadow: 0 0 24px var(--color-red-400), 0 0 36px rgba(255, 84, 89, 0.4);
@@ -384,41 +393,47 @@ h2 {
 /* Decade separator - spans full width of grid (all 52 columns) */
 /* Note: These elements are only created in the DOM when decade mode is enabled */
 .decade-separator {
-  grid-column: 1 / -1; /* Span all columns */
-  display: flex; /* Always visible when they exist */
-  height: 32px;
-  background: linear-gradient(to bottom, transparent 0%, var(--color-gray-200) 50%, transparent 100%);
-  border-top: 2px solid var(--color-slate-500);
-  border-bottom: 2px solid var(--color-slate-500);
+  grid-column: 1 / -1;
+  /* Span all columns */
+  display: flex;
+  /* Always visible when they exist */
+  height: 40px;
   align-items: center;
   justify-content: center;
-  margin: 8px 0;
+  margin: 12px 0;
+  position: relative;
+}
+
+/* Elegant horizontal line */
+.decade-separator::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(to right,
+      transparent 0%,
+      var(--color-teal-300) 20%,
+      var(--color-teal-500) 50%,
+      var(--color-teal-300) 80%,
+      transparent 100%);
+  opacity: 0.4;
 }
 
 .decade-separator span {
-  background-color: var(--color-cream-50);
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-size: 0.75rem;
+  background: linear-gradient(135deg, var(--color-cream-50) 0%, #FAFAF7 100%);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.7rem;
   font-weight: 600;
-  color: var(--color-slate-900);
-  border: 1px solid var(--color-slate-500);
-}
-
-/* Add matching spacing to age axis labels when decade mode is enabled */
-/* Each separator is 32px height + 16px margin = 48px total */
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(2) {
-  margin-top: 48px;
-}
-
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(3),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(4),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(5),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(6),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(7),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(8),
-.grid-wrapper:has(.life-grid-container.show-decades) .age-axis .age-label:nth-child(9) {
-  margin-top: 48px;
+  color: var(--color-teal-600);
+  border: 1.5px solid var(--color-teal-300);
+  box-shadow: 0 2px 8px rgba(33, 141, 141, 0.12);
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 /* Tooltip */
@@ -487,7 +502,7 @@ h2 {
   margin-bottom: 8px;
 }
 
-.info-section > p {
+.info-section>p {
   color: var(--color-slate-500);
   margin-bottom: 24px;
 }
@@ -640,6 +655,7 @@ input:focus,
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
