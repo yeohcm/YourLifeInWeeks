@@ -177,6 +177,7 @@ function renderGrid(birthDate) {
     weekCell.dataset.weekNumber = weekIndex;
     weekCell.dataset.age = age;
     weekCell.dataset.weekOfYear = weekOfYearDisplay;
+    weekCell.dataset.weekStartDate = weekDate.toISOString();
 
     // Add hover listeners for tooltip
     weekCell.addEventListener('mouseenter', showTooltip);
@@ -197,7 +198,7 @@ function renderGrid(birthDate) {
 function updateAgeLabelPositions() {
   const ageLabels = document.querySelectorAll('.age-label');
   const separatorHeight = 64; // 40px height + 24px margin (12px top + 12px bottom)
-  const weekHeight = 13; // 12px + 1px gap
+  const weekHeight = 14; // 12px + 2px gap
 
   // Age labels are at: 0, 10, 20, 30, 40, 50, 60, 70, 80, 90
   // Separators appear before: 10, 20, 30, 40, 50, 60, 70, 80
@@ -235,13 +236,8 @@ function showTooltip(event) {
   const age = weekCell.dataset.age;
   const weekOfYear = weekCell.dataset.weekOfYear;
 
-  // Calculate date range for this week
-  const dateInput = document.getElementById('birthdate-input');
-  if (!dateInput.value) return;
-
-  const birth = new Date(dateInput.value);
-  const weekStartDate = new Date(birth);
-  weekStartDate.setDate(weekStartDate.getDate() + (weekNum * 7));
+  // Get the stored week start date
+  const weekStartDate = new Date(weekCell.dataset.weekStartDate);
 
   const weekEndDate = new Date(weekStartDate);
   weekEndDate.setDate(weekEndDate.getDate() + 6);
@@ -351,7 +347,7 @@ function handleDecadeToggle(event) {
  */
 function resetAgeLabelPositions() {
   const ageLabels = document.querySelectorAll('.age-label');
-  const weekHeight = 13; // 12px + 1px gap
+  const weekHeight = 14; // 12px + 2px gap
 
   ageLabels.forEach((label, index) => {
     const decade = index * 10;
