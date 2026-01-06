@@ -2,6 +2,8 @@
    Global Variables
    =================================== */
 let tooltipElement;
+let currentHoveredWeek = null;
+let currentTheme = 'light';
 
 /* ===================================
    Core Calculation Functions
@@ -224,30 +226,97 @@ function createTooltip() {
 }
 
 /**
- * Show tooltip on week hover
+ * Show enhanced tooltip on week hover with date range
  * @param {Event} event - Mouse event
  */
 function showTooltip(event) {
   const weekCell = event.target;
-  const weekNum = weekCell.dataset.weekNumber;
+  const weekNum = parseInt(weekCell.dataset.weekNumber);
   const age = weekCell.dataset.age;
   const weekOfYear = weekCell.dataset.weekOfYear;
 
-  tooltipElement.textContent = `Week ${weekNum} (Age ${age}, Week ${weekOfYear} of year)`;
+  // Calculate date range for this week
+  const dateInput = document.getElementById('birthdate-input');
+  if (!dateInput.value) return;
+
+  const birth = new Date(dateInput.value);
+  const weekStartDate = new Date(birth);
+  weekStartDate.setDate(weekStartDate.getDate() + (weekNum * 7));
+
+  const weekEndDate = new Date(weekStartDate);
+  weekEndDate.setDate(weekEndDate.getDate() + 6);
+
+  const formatDate = (date) => {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+  };
+
+  // Enhanced tooltip content
+  tooltipElement.innerHTML = `
+    <div class="tooltip-week">Week ${weekNum}</div>
+    <div class="tooltip-details">
+      Age ${age}, Week ${weekOfYear} of year<br>
+      ${formatDate(weekStartDate)} - ${formatDate(weekEndDate)}
+    </div>
+  `;
 
   const rect = weekCell.getBoundingClientRect();
   tooltipElement.style.left = `${rect.left + rect.width / 2}px`;
-  tooltipElement.style.top = `${rect.top - 40}px`;
+  tooltipElement.style.top = `${rect.top - 10}px`;
+  tooltipElement.style.transform = 'translate(-50%, -100%)';
   tooltipElement.style.display = 'block';
   tooltipElement.style.opacity = '1';
+
+  // Apply crosshair highlighting
+  applyCrosshairHighlight(weekCell);
 }
 
 /**
- * Hide tooltip
+ * Hide tooltip and remove crosshair
  */
 function hideTooltip() {
   tooltipElement.style.display = 'none';
   tooltipElement.style.opacity = '0';
+  removeCrosshairHighlight();
+}
+
+/**
+ * Apply crosshair highlighting to row and column
+ * @param {HTMLElement} weekCell - The hovered week cell
+ */
+function applyCrosshairHighlight(weekCell) {
+  // Remove previous highlights
+  removeCrosshairHighlight();
+
+  currentHoveredWeek = weekCell;
+  const weekIndex = parseInt(weekCell.dataset.weekNumber);
+  const row = Math.floor(weekIndex / 52);
+  const col = weekIndex % 52;
+
+  const allWeeks = document.querySelectorAll('.week');
+
+  allWeeks.forEach((week, index) => {
+    const weekRow = Math.floor(index / 52);
+    const weekCol = index % 52;
+
+    if (weekRow === row) {
+      week.classList.add('highlight-row');
+    }
+    if (weekCol === col) {
+      week.classList.add('highlight-column');
+    }
+  });
+}
+
+/**
+ * Remove crosshair highlighting
+ */
+function removeCrosshairHighlight() {
+  const highlighted = document.querySelectorAll('.highlight-row, .highlight-column');
+  highlighted.forEach(week => {
+    week.classList.remove('highlight-row', 'highlight-column');
+  });
+  currentHoveredWeek = null;
 }
 
 /* ===================================
@@ -343,6 +412,23 @@ function updateStatCards(ageData, weeksData) {
   document.getElementById('weeks-lived').textContent = weeksData.weeksLived.toLocaleString();
   document.getElementById('weeks-remaining').textContent = weeksData.weeksRemaining.toLocaleString();
   document.getElementById('percent-complete').textContent = `${weeksData.percentComplete}%`;
+
+  // Update progress bar
+  updateProgressBar(weeksData.percentComplete);
+}
+
+/**
+ * Update the visual progress bar
+ * @param {number} percentage - Completion percentage
+ */
+function updateProgressBar(percentage) {
+  const progressBar = document.getElementById('life-progress-bar');
+  const progressLabel = document.getElementById('life-progress-label');
+
+  if (progressBar && progressLabel) {
+    progressBar.style.width = `${percentage}%`;
+    progressLabel.textContent = `${percentage}% Complete`;
+  }
 }
 
 /**
@@ -368,6 +454,9 @@ document.addEventListener('DOMContentLoaded', function () {
   // Create tooltip element
   createTooltip();
 
+  // Initialize theme
+  initializeTheme();
+
   // Set default birth date
   const dateInput = document.getElementById('birthdate-input');
   dateInput.value = '1984-02-28';
@@ -380,4 +469,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const toggleCheckbox = document.getElementById('decade-toggle');
   toggleCheckbox.addEventListener('change', handleDecadeToggle);
+
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle.addEventListener('click', toggleTheme);
 });
+
+/* ===================================
+   Theme Management
+   =================================== */
+
+/**
+ * Initialize theme from localStorage or system preference
+ */
+function initializeTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+  applyTheme(currentTheme);
+}
+
+/**
+ * Toggle between light and dark theme
+ */
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  applyTheme(currentTheme);
+  localStorage.setItem('theme', currentTheme);
+}
+
+/**
+ * Apply theme to document
+ * @param {string} theme - 'light' or 'dark'
+ */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+}

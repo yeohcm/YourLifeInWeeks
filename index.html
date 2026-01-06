@@ -12,8 +12,23 @@
     <main class="container">
         <!-- Header Section -->
         <header class="header">
+            <div class="header-controls">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 2V4M10 16V18M18 10H16M4 10H2M15.5 4.5L14 6M6 14L4.5 15.5M15.5 15.5L14 14M6 6L4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5C16.1 14.6 12.6 17.5 8.5 17.5C4.4 17.5 1 14.1 1 10C1 5.9 3.9 2.4 8 1.5C7.4 2.3 7 3.3 7 4.5C7 7.5 9.5 10 12.5 10C13.7 10 14.7 9.6 15.5 9C15.8 9.5 16 10 17 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
             <h1>Your Life in Weeks</h1>
             <p class="subtitle">A visual perspective on the finite nature of time within a 90-year life expectancy</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="life-progress-bar"></div>
+                <div class="progress-label" id="life-progress-label">0% Complete</div>
+            </div>
         </header>
 
         <!-- Controls Section -->
