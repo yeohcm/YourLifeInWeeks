@@ -460,10 +460,7 @@ h2 {
   padding-right: 2px;
   position: absolute;
   right: 0;
-  height: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  line-height: 12px;
   transition: color 0.3s;
 }
 
