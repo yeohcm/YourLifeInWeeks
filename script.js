@@ -249,9 +249,8 @@ function showTooltip(event) {
 
   // Enhanced tooltip content
   tooltipElement.innerHTML = `
-    <div class="tooltip-week">Week ${weekNum}</div>
+    <div class="tooltip-week">Year ${age}, Week ${weekOfYear}</div>
     <div class="tooltip-details">
-      Age ${age}, Week ${weekOfYear} of year<br>
       ${formatDate(weekStartDate)} - ${formatDate(weekEndDate)}
     </div>
   `;
